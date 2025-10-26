@@ -1,0 +1,367 @@
+/* --- Global Reset & Win98 Font --- */
+body {
+    font-family: Tahoma, Verdana, sans-serif;
+    background-color: #008080; /* Classic Windows "Teal" desktop */
+    color: #000;
+    margin: 0;
+    font-size: 12px; /* Classic UI font size */
+    -webkit-font-smoothing: none; /* Attempt pixelated font look */
+    -moz-osx-font-smoothing: grayscale;
+
+    /* THIS IS THE CURSOR FIX:
+      'crosshair' is a built-in, pixelated cursor that fits the theme.
+    */
+    cursor: crosshair;
+}
+
+/* THIS IS THE OTHER PART OF THE FIX:
+  We must set links, buttons, and controls back to the "pointer" hand.
+*/
+a, button, select, input[type="range"] {
+    cursor: pointer;
+}
+
+/* --- Remove all modern styling --- */
+* {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* --- Main "Window" Title Bar --- */
+h1 {
+    background-color: #000080; /* Classic active title bar blue */
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 4px 8px;
+    margin: 0;
+    border: none;
+    text-transform: none;
+    
+    /* Make it fill the bar, leaving room for the button */
+    display: block; 
+    width: calc(100% - 40px); 
+    float: left;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+/* === STYLE FOR THE MUTE BUTTON === */
+#mute-btn {
+    background: #c0c0c0;
+    border: 2px outset #fff;
+    font-family: "MS Sans Serif", Tahoma, sans-serif;
+    font-size: 11px;
+    line-height: 12px;
+    width: 40px; /* Width of the button */
+    height: 24px; /* Match title bar height */
+    float: right; /* Align right */
+    padding: 0;
+    margin: 0;
+}
+
+#mute-btn:active {
+    border-style: inset;
+    padding-top: 2px; /* Push icon down on click */
+    padding-left: 2px;
+}
+
+/* --- Main App Container --- */
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    box-sizing: border-box;
+
+    /* Add this to fix the layout after floating the h1/button */
+    clear: both;
+}
+
+/* --- Group Box (replaces the "card") --- */
+.feed-container {
+    background-color: #c0c0c0; /* Classic Win98 gray */
+    /* This simulates a <fieldset> group box */
+    border: 1px solid #808080;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    padding: 20px 15px 15px 15px;
+    max-width: 900px;
+    box-sizing: border-box;
+    margin: 10px auto;
+    width: calc(100% - 20px);
+    position: relative; /* Needed for the <h2> legend */
+}
+
+/* --- Group Box Title (replaces <h2>) --- */
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+    /* This div just holds the controls now */
+    margin-top: -5px; /* Pull controls up a bit */
+}
+
+h2 {
+    /* This makes the H2 act like a <legend> */
+    position: absolute;
+    top: -9px; /* Pulls it up onto the border */
+    left: 10px;
+    background: #c0c0c0; /* Same as body, to hide border */
+    padding: 0 5px;
+    font-size: 12px;
+    font-weight: normal;
+    color: #000;
+    text-transform: none;
+    margin: 0;
+}
+
+/* Shared counter style */
+#queue-counter, #flight-counter {
+    font-size: 12px;
+    font-weight: normal;
+    color: #000;
+    margin-left: 8px;
+}
+
+/* --- Controls Group (Slider & Dropdown) --- */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #000;
+}
+
+label {
+    white-space: nowrap;
+}
+
+/* Win98-style slider */
+input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 2px;
+    background: #808080;
+    border: 1px inset #fff;
+    padding: 0;
+    vertical-align: middle;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #c0c0c0;
+    border: 2px outset #fff;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #c0c0c0;
+    border: 2px outset #fff;
+}
+
+/* Win98-style dropdown */
+#lang-filter {
+    background-color: #fff;
+    color: #000;
+    border: 2px inset #808080;
+    border-top-color: #404040;
+    border-left-color: #404040;
+    padding: 2px 4px;
+    font-family: inherit;
+    font-size: 12px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* --- The Log Panel (Inset text box) --- */
+.log-panel {
+    width: 100%;
+    height: 400px;
+    background-color: #ffffff; /* Text boxes are white */
+    border: 2px inset #808080;
+    border-top-color: #404040; /* Darker inset shadow */
+    border-left-color: #404040;
+    overflow-y: scroll;
+    padding: 5px;
+    box-sizing: border-box;
+    font-family: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.log-panel p {
+    margin: 0 0 4px 0;
+    padding: 2px;
+    border-bottom: 1px solid #f0f0f0;
+    animation: none; /* Disable modern fade-in */
+    color: #000;
+}
+
+.log-panel p strong { color: #000; }
+.log-panel p em { color: #000080; font-style: normal; } /* Classic link blue */
+
+/* --- Photo Feed Styles --- */
+.photo-panel {
+    width: 100%;
+    text-align: center;
+}
+
+#photo-feed-img {
+    max-width: 100%;
+    max-height: 500px;
+    background-color: #fff;
+    border: 2px inset #808080;
+    border-top-color: #404040;
+    border-left-color: #404040;
+}
+
+#photo-feed-caption {
+    font-size: 12px;
+    color: #000;
+    margin-top: 10px;
+}
+
+#copyright {
+    tab-size: 4;
+}
+
+.photo-location {
+    display: block;
+    font-size: 11px;
+    color: #000;
+    margin-top: 5px;
+}
+
+/* --- Flight Map Styles --- */
+.movement-panel-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#flight-map {
+    flex: 1;
+    min-width: 300px;
+    height: 400px;
+    background-color: #fff;
+    border: 2px inset #808080;
+    border-top-color: #404040;
+    border-left-color: #404040;
+}
+
+#flight-feed {
+    flex: 1;
+    min-width: 300px;
+}
+
+.flight-icon {
+    color: #000080;
+    font-size: 1.5em;
+    text-shadow: none;
+}
+
+.leaflet-container {
+    font-family: Tahoma, Verdana, sans-serif;
+}
+
+/* --- News Feed Styles --- */
+#news-feed p {
+    margin: 0 0 2px 0;
+    padding: 2px 0;
+    border-bottom: 1px solid #f0f0f0;
+    line-height: 2.5;
+}
+
+#news-feed a {
+    text-decoration: underline; /* Links are always underlined */
+    color: #000080;
+    font-weight: normal;
+    display: block;
+    font-size: 12.5px;
+    padding: 2px;
+}
+
+#news-feed a:hover {
+    color: #000080;
+    background-color: #ddd; /* Simple hover */
+}
+
+/* --- Disable Animation --- */
+@keyframes fadeIn {
+    from { opacity: 1; }
+    to { opacity: 1; }
+}
+
+/* ========================================
+   WIN98 SCROLLBAR STYLES
+   (For Webkit browsers like Chrome, Edge, Safari)
+======================================== */
+
+/* Target only the scrollbars inside our "inset" panels */
+.log-panel::-webkit-scrollbar {
+    width: 16px;  /* Width of the vertical scrollbar */
+    height: 16px; /* Height of the horizontal scrollbar */
+}
+
+/* The "track" (the background of the scrollbar) */
+.log-panel::-webkit-scrollbar-track {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAAXNSR0IArs4c6QAAABJJREFUGFdjZGBgYPj///9/GgAAdwIDsf/1fQkAAAAASUVORK5CYII=");
+    background-repeat: repeat;
+}
+
+/* The draggable "thumb" (the scroller itself) */
+.log-panel::-webkit-scrollbar-thumb {
+    background-color: #c0c0c0; /* Classic Win98 gray */
+    border: 2px outset #ffffff; /* Bevel effect */
+}
+
+/* The arrow buttons (up/down/left/right) */
+.log-panel::-webkit-scrollbar-button {
+    background-color: #c0c0c0; /* Classic Win98 gray */
+    border: 2px outset #ffffff; /* Bevel effect */
+    height: 16px;
+    width: 16px;
+    
+    /* This adds the black arrow triangles using base64 SVG */
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Arrow button: Up */
+.log-panel::-webkit-scrollbar-button:vertical:decrement {
+     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M8 4 L12 10 L4 10 Z' fill='black'/></svg>");
+}
+
+/* Arrow button: Down */
+.log-panel::-webkit-scrollbar-button:vertical:increment {
+     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M8 12 L12 6 L4 6 Z' fill='black'/></svg>");
+}
+
+/* Arrow button: Left */
+.log-panel::-webkit-scrollbar-button:horizontal:decrement {
+     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M6 8 L10 12 L10 4 Z' fill='black'/></svg>");
+}
+
+/* Arrow button: Right */
+.log-panel::-webkit-scrollbar-button:horizontal:increment {
+     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M10 8 L6 12 L6 4 Z' fill='black'/></svg>");
+}
+
+/* ========================================
+   FIREFOX-SPECIFIC SCROLLBAR
+   (Provides a fallback for the Win98 theme)
+======================================== */
+
+/* This targets the panels in Firefox */
+.log-panel {
+  scrollbar-width: thin; /* Makes the scrollbar less modern and bulky */
+  scrollbar-color: #c0c0c0 #808080; /* thumb color, track color */
+}
